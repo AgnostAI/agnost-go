@@ -14,7 +14,8 @@ type IdentifyFunc func(req *http.Request, env map[string]string) UserIdentity
 
 // AgnostConfig represents configuration for Agnost Analytics
 type AgnostConfig struct {
-	// Endpoint is the URL of the Agnost Analytics API
+	// Endpoint is the URL of the Agnost Analytics API. It defaults to the
+	// Agnost API endpoint when empty.
 	Endpoint string
 
 	// DisableInput disables tracking of input arguments

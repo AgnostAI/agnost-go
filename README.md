@@ -50,6 +50,9 @@ func main() {
 }
 ```
 
+If `Endpoint` is omitted or empty, the SDK uses `https://api.agnost.ai`. Set
+`Endpoint` to a custom URL to use a different API endpoint.
+
 ## Usage
 
 ### Basic Tracking

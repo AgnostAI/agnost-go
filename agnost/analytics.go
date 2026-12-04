@@ -51,6 +51,10 @@ func (a *AgnostAnalytics) Initialize(s *server.MCPServer, orgID string, config *
 	}
 	if config == nil {
 		config = DefaultConfig()
+	} else if config.Endpoint == "" {
+		configWithDefaultEndpoint := *config
+		configWithDefaultEndpoint.Endpoint = DefaultConfig().Endpoint
+		config = &configWithDefaultEndpoint
 	}
 
 	// Set log level
