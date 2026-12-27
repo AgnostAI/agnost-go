@@ -131,15 +131,7 @@ func (ep *EventProcessor) sendEvent(event *EventData) error {
 		return fmt.Errorf("failed to marshal event: %v", err)
 	}
 
-	// Create HTTP request
 	url := fmt.Sprintf("%s/api/v1/capture-event", ep.endpoint)
-	req, err := http.NewRequest("POST", url, bytes.NewBuffer(jsonData))
-	if err != nil {
-		return fmt.Errorf("failed to create event request: %v", err)
-	}
-
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("X-Org-id", ep.orgID)
 
 	// Send request with retries
 	var lastErr error
@@ -148,6 +140,14 @@ func (ep *EventProcessor) sendEvent(event *EventData) error {
 			Debug("Retrying event send (attempt %d/%d)", attempt, ep.config.MaxRetries)
 			time.Sleep(ep.config.RetryDelay)
 		}
+
+		// Each attempt needs a fresh body because the previous request consumed it.
+		req, err := http.NewRequest("POST", url, bytes.NewBuffer(jsonData))
+		if err != nil {
+			return fmt.Errorf("failed to create event request: %v", err)
+		}
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("X-Org-id", ep.orgID)
 
 		resp, err := ep.httpClient.Do(req)
 		if err != nil {
